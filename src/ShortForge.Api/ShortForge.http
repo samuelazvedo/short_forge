@@ -1,0 +1,115 @@
+### Variables
+@baseUrl = http://localhost:5050
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJzdWIiOiJhZG1pbiIsImp0aSI6ImVkOTk1OTI1LWQxNDAtNDA5My1iMGFhLTc4ZTNlNWU1YTI2MiIsImV4cCI6MTc3Mjk5MjUxMywiaXNzIjoic2hvcnRmb3JnZSIsImF1ZCI6InNob3J0Zm9yZ2UtYXBpIn0.VnBT3rgWA-kN2TeBAW8WygBlsnLIe3lfH18Hfw0Qc9E
+
+### ── AUTH ──────────────────────────────────────────────
+
+### Login (credenciais corretas)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+###
+
+### Login (credenciais erradas - espera 401)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "senha-errada"
+}
+
+###
+
+### ── HEALTH ─────────────────────────────────────────────
+
+### Health Check
+GET {{baseUrl}}/
+Accept: application/json
+
+###
+
+### ── LINKS ──────────────────────────────────────────────
+
+### Create Link (basic)
+POST {{baseUrl}}/api/links/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "originalUrl": "https://www.google.com"
+}
+
+###
+
+### Create Link (with custom code)
+POST {{baseUrl}}/api/links/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "originalUrl": "https://github.com",
+  "customCode": "gh",
+  "isActive": true,
+  "createdBy": "samuel"
+}
+
+###
+
+### Create Link (with expiry)
+POST {{baseUrl}}/api/links/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "originalUrl": "https://www.youtube.com",
+  "customCode": "yt-temp",
+  "expiresAt": "2026-12-31T23:59:59Z",
+  "isActive": true,
+  "createdBy": "samuel"
+}
+
+###
+
+### List Links
+GET {{baseUrl}}/api/links/
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+### List Links (with limit)
+GET {{baseUrl}}/api/links/?limit=10
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+### Get Link Details
+GET {{baseUrl}}/api/links/gh
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+### Redirect (public)
+GET {{baseUrl}}/gh
+Accept: text/html
+
+###
+
+### Expire Link
+POST {{baseUrl}}/api/links/gh/expire
+Authorization: Bearer {{token}}
+
+###
+
+### Delete Link
+DELETE {{baseUrl}}/api/links/gh
+Authorization: Bearer {{token}}
