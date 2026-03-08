@@ -1,0 +1,12 @@
+namespace ShortForge.Contracts;
+
+public sealed record LinkDto(
+    string Code,
+    string OriginalUrl,
+    DateTimeOffset CreatedAt,
+    DateTimeOffset? ExpiresAt,
+    bool IsActive,
+    long Clicks,
+    string? CreatedBy,
+    DateTimeOffset? LastAccessedAt
+);
