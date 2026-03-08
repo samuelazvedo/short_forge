@@ -182,9 +182,15 @@ The image listens on port **8080**.
 
 ---
 
-## Infrastructure
+## Architecture
 
-Full details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+![AWS Architecture Diagram](docs/architecture.svg)
+
+Full details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/API.md`](docs/API.md)
+
+---
+
+## Infrastructure
 
 ```bash
 cd infra/terraform
