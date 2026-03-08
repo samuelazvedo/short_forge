@@ -2,62 +2,44 @@
 
 ## AWS System Diagram
 
-```
-                            ┌─────────────────────────────────────────────────────┐
-                            │                      AWS Cloud                       │
-                            │                                                      │
-  Browser / App             │   Route 53                                           │
-       │                    │   ┌──────────────────────────────┐                   │
-       ├── go.domain.com ───┼──►│ A alias → CloudFront API     │                   │
-       │                    │   └──────────────┬───────────────┘                   │
-       └── admin.domain.com─┼──►│ A alias → CloudFront Admin   │                   │
-                            │   └──────────────┬───────────────┘                   │
-                            │                  │                                    │
-                            │   CloudFront                                          │
-                            │   ┌─────────────▼──────────────┐                    │
-                            │   │  Distribution: API          │                    │
-                            │   │  - HTTPS redirect           │                    │
-                            │   │  - Forward all headers      │                    │
-                            │   │  - All HTTP methods         │                    │
-                            │   └─────────────┬──────────────┘                    │
-                            │                 │                                    │
-                            │   ┌─────────────▼──────────────┐                    │
-                            │   │  Distribution: Admin        │                    │
-                            │   │  - HTTPS redirect           │                    │
-                            │   │  - GET/HEAD only (cached)   │                    │
-                            │   └─────────────┬──────────────┘                    │
-                            │                 │                    │                │
-                            │        API path │            Admin path               │
-                            │                 │                    │                │
-                            │   ┌─────────────▼────────┐  ┌───────▼───────────┐   │
-                            │   │  ALB (port 80)        │  │  S3 Bucket        │   │
-                            │   │  shortforge-alb       │  │  (static website) │   │
-                            │   │  Health: GET /        │  │  index.html SPA   │   │
-                            │   └─────────────┬─────────┘  └───────────────────┘   │
-                            │                 │                                     │
-                            │   ┌─────────────▼─────────────────────────────────┐  │
-                            │   │  ECS Fargate Cluster: shortforge-cluster       │  │
-                            │   │                                                 │  │
-                            │   │  Task: shortforge-api (256 CPU / 512 MB)       │  │
-                            │   │  Container port: 8080                          │  │
-                            │   │  Image: <ecr-uri>/shortforge-api:latest        │  │
-                            │   │                                                 │  │
-                            │   │  IAM: Task Execution Role                      │  │
-                            │   │       AmazonECSTaskExecutionRolePolicy         │  │
-                            │   └─────────────┬─────────────────────────────────┘  │
-                            │                 │                                     │
-                            │   ┌─────────────▼─────────────────────────────────┐  │
-                            │   │  DynamoDB Table: ShortLinks                    │  │
-                            │   │                                                 │  │
-                            │   │  Hash key:  Code (String)                      │  │
-                            │   │  TTL attr:  Ttl (Unix timestamp)               │  │
-                            │   │  Billing:   PAY_PER_REQUEST                    │  │
-                            │   └────────────────────────────────────────────────┘  │
-                            │                                                      │
-                            │   VPC: 10.0.0.0/16                                   │
-                            │   ├── public-subnet-0 (AZ-a)                         │
-                            │   └── public-subnet-1 (AZ-b)                         │
-                            └─────────────────────────────────────────────────────┘
+![AWS Architecture Diagram](./architecture.svg)
+
+```mermaid
+flowchart TB
+    Client(["🌐 Browser / App"])
+
+    subgraph AWS["☁️ AWS Cloud"]
+        subgraph Route53["🗺️ Route 53"]
+            direction LR
+            DNS_GO["go.domain.com\nA alias → CF API"]
+            DNS_ADMIN["admin.domain.com\nA alias → CF Admin"]
+        end
+
+        subgraph CloudFront["⚡ CloudFront"]
+            direction LR
+            CF_API["API Distribution\nHTTPS · All Methods\nOrigin: ALB :80"]
+            CF_ADMIN["Admin Distribution\nHTTPS · GET/HEAD\nOrigin: S3"]
+        end
+
+        subgraph VPC["🔒 VPC — 10.0.0.0/16"]
+            ALB["⚖️ Application Load Balancer\nshortforge-alb · :80\nHealth check: GET /"]
+            subgraph ECS_Cluster["📦 ECS Fargate Cluster"]
+                TASK["shortforge-api\n256 CPU · 512 MB · :8080\nImage: ECR/shortforge-api:latest"]
+            end
+        end
+
+        S3["🪣 S3 Bucket\nAdmin SPA\nstatic website hosting"]
+        DDB[("🗄️ DynamoDB\nShortLinks\nPAY_PER_REQUEST · TTL")]
+    end
+
+    Client -->|"GET go.domain.com/{code}"| DNS_GO
+    Client -->|"GET admin.domain.com"| DNS_ADMIN
+    DNS_GO --> CF_API
+    DNS_ADMIN --> CF_ADMIN
+    CF_API -->|ALB origin| ALB
+    CF_ADMIN -->|S3 origin| S3
+    ALB --> TASK
+    TASK -->|"GetItem / PutItem"| DDB
 ```
 
 ---

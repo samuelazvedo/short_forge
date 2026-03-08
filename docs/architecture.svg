@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 850" width="920" height="850" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#555"/>
+    </marker>
+    <!-- Route 53 icon -->
+    <symbol id="ico-r53" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="8" fill="#8C4FFF"/>
+      <circle cx="20" cy="20" r="12" fill="none" stroke="white" stroke-width="2"/>
+      <ellipse cx="20" cy="20" rx="6" ry="12" fill="none" stroke="white" stroke-width="1.5"/>
+      <line x1="8" y1="20" x2="32" y2="20" stroke="white" stroke-width="1.5"/>
+    </symbol>
+    <!-- CloudFront icon -->
+    <symbol id="ico-cf" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="8" fill="#FF9900"/>
+      <circle cx="20" cy="20" r="10" fill="none" stroke="white" stroke-width="2"/>
+      <path d="M12 20 Q16 14 20 20 Q24 26 28 20" fill="none" stroke="white" stroke-width="2"/>
+    </symbol>
+    <!-- ALB icon -->
+    <symbol id="ico-alb" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="8" fill="#8C4FFF"/>
+      <rect x="6" y="12" width="28" height="6" rx="2" fill="white"/>
+      <rect x="6" y="22" width="28" height="6" rx="2" fill="white" opacity="0.6"/>
+    </symbol>
+    <!-- ECS icon -->
+    <symbol id="ico-ecs" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="8" fill="#FF9900"/>
+      <rect x="8" y="8" width="11" height="11" rx="2" fill="white"/>
+      <rect x="21" y="8" width="11" height="11" rx="2" fill="white" opacity="0.7"/>
+      <rect x="8" y="21" width="11" height="11" rx="2" fill="white" opacity="0.7"/>
+      <rect x="21" y="21" width="11" height="11" rx="2" fill="white" opacity="0.5"/>
+    </symbol>
+    <!-- DynamoDB icon -->
+    <symbol id="ico-ddb" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="8" fill="#4053D6"/>
+      <ellipse cx="20" cy="12" rx="11" ry="5" fill="white"/>
+      <rect x="9" y="12" width="22" height="16" fill="white" opacity="0.3"/>
+      <ellipse cx="20" cy="28" rx="11" ry="5" fill="white" opacity="0.7"/>
+      <line x1="9" y1="12" x2="9" y2="28" stroke="white" stroke-width="1.5"/>
+      <line x1="31" y1="12" x2="31" y2="28" stroke="white" stroke-width="1.5"/>
+    </symbol>
+    <!-- S3 icon -->
+    <symbol id="ico-s3" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="8" fill="#3F8624"/>
+      <path d="M20 8 L32 14 L32 26 L20 32 L8 26 L8 14 Z" fill="white" opacity="0.9"/>
+      <path d="M8 14 L20 20 L32 14" fill="none" stroke="#3F8624" stroke-width="1.5"/>
+      <line x1="20" y1="20" x2="20" y2="32" stroke="#3F8624" stroke-width="1.5"/>
+    </symbol>
+    <!-- VPC icon -->
+    <symbol id="ico-vpc" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="8" fill="#8C4FFF"/>
+      <rect x="6" y="6" width="28" height="28" rx="2" fill="none" stroke="white" stroke-width="2" stroke-dasharray="4,2"/>
+      <circle cx="20" cy="20" r="5" fill="white"/>
+    </symbol>
+  </defs>
+
+  <!-- ─── BACKGROUND ─── -->
+  <rect width="920" height="850" fill="#F8F9FA" rx="4"/>
+
+  <!-- ─── BROWSER (outside AWS) ─── -->
+  <rect x="340" y="12" width="240" height="62" rx="10" fill="white" stroke="#AAAAAA" stroke-width="1.5" filter="url(#shadow)"/>
+  <!-- Monitor shape -->
+  <rect x="356" y="21" width="30" height="22" rx="2" fill="none" stroke="#555" stroke-width="1.5"/>
+  <rect x="363" y="43" width="4" height="6" fill="#555"/>
+  <rect x="358" y="49" width="14" height="2" fill="#555"/>
+  <text x="396" y="36" font-size="14" font-weight="bold" fill="#333">Browser / App</text>
+  <text x="396" y="53" font-size="11" fill="#888">Client (go.domain.com, admin.domain.com)</text>
+
+  <!-- Arrow: Browser → Route 53 -->
+  <line x1="460" y1="74" x2="460" y2="108" stroke="#888" stroke-width="1.5" marker-end="url(#arr)" stroke-dasharray="4,2"/>
+
+  <!-- ─── AWS CLOUD BOUNDARY ─── -->
+  <rect x="18" y="100" width="884" height="738" rx="14" fill="white" stroke="#232F3E" stroke-width="2" stroke-dasharray="10,5"/>
+  <rect x="30" y="88" width="142" height="26" rx="5" fill="#232F3E"/>
+  <text x="101" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="white">☁  AWS Cloud</text>
+
+  <!-- ─── ROUTE 53 SECTION ─── -->
+  <rect x="190" y="115" width="540" height="120" rx="10" fill="#F5EEFF" stroke="#8C4FFF" stroke-width="1.5"/>
+  <use href="#ico-r53" x="208" y="133" width="40" height="40"/>
+  <text x="258" y="153" font-size="14" font-weight="bold" fill="#8C4FFF">Route 53</text>
+  <text x="258" y="170" font-size="11" fill="#666">Hosted zone — DNS records for the application</text>
+  <!-- go.domain.com record -->
+  <rect x="210" y="180" width="210" height="42" rx="7" fill="#8C4FFF"/>
+  <text x="315" y="198" text-anchor="middle" font-size="12" font-weight="bold" fill="white">go.domain.com</text>
+  <text x="315" y="214" text-anchor="middle" font-size="10" fill="#DDD">A alias → CloudFront API Dist.</text>
+  <!-- admin.domain.com record -->
+  <rect x="500" y="180" width="210" height="42" rx="7" fill="#8C4FFF"/>
+  <text x="605" y="198" text-anchor="middle" font-size="12" font-weight="bold" fill="white">admin.domain.com</text>
+  <text x="605" y="214" text-anchor="middle" font-size="10" fill="#DDD">A alias → CloudFront Admin Dist.</text>
+
+  <!-- Arrows: Route 53 → CloudFront -->
+  <line x1="315" y1="222" x2="220" y2="288" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="605" y1="222" x2="700" y2="288" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ─── CLOUDFRONT API ─── -->
+  <rect x="32" y="288" width="376" height="120" rx="10" fill="#FFF8EC" stroke="#FF9900" stroke-width="1.5"/>
+  <use href="#ico-cf" x="50" y="308" width="40" height="40"/>
+  <text x="100" y="310" font-size="13" font-weight="bold" fill="#FF9900">CloudFront</text>
+  <text x="100" y="326" font-size="11" fill="#555">API Distribution</text>
+  <text x="50" y="365" font-size="11" fill="#555">• HTTPS redirect enforced</text>
+  <text x="50" y="381" font-size="11" fill="#555">• All HTTP methods · Forward all headers</text>
+  <text x="50" y="397" font-size="11" fill="#555">• Origin: ALB (port 80)</text>
+
+  <!-- ─── CLOUDFRONT ADMIN ─── -->
+  <rect x="512" y="288" width="376" height="120" rx="10" fill="#FFF8EC" stroke="#FF9900" stroke-width="1.5"/>
+  <use href="#ico-cf" x="530" y="308" width="40" height="40"/>
+  <text x="580" y="310" font-size="13" font-weight="bold" fill="#FF9900">CloudFront</text>
+  <text x="580" y="326" font-size="11" fill="#555">Admin Distribution</text>
+  <text x="530" y="365" font-size="11" fill="#555">• HTTPS redirect enforced</text>
+  <text x="530" y="381" font-size="11" fill="#555">• GET/HEAD only (cached SPA)</text>
+  <text x="530" y="397" font-size="11" fill="#555">• Origin: S3 bucket</text>
+
+  <!-- Arrows: CF → ALB / S3 -->
+  <line x1="220" y1="408" x2="220" y2="455" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="700" y1="408" x2="700" y2="455" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ─── VPC BOUNDARY ─── -->
+  <rect x="32" y="445" width="404" height="320" rx="10" fill="none" stroke="#8C4FFF" stroke-width="1.5" stroke-dasharray="7,4"/>
+  <rect x="44" y="433" width="185" height="22" fill="#F8F9FA"/>
+  <use href="#ico-vpc" x="44" y="430" width="22" height="22"/>
+  <text x="72" y="447" font-size="11" font-weight="bold" fill="#8C4FFF">VPC: 10.0.0.0/16</text>
+
+  <!-- ─── ALB ─── -->
+  <rect x="52" y="460" width="364" height="80" rx="10" fill="#EDE7FF" stroke="#8C4FFF" stroke-width="1.5"/>
+  <use href="#ico-alb" x="68" y="480" width="40" height="40"/>
+  <text x="118" y="480" font-size="13" font-weight="bold" fill="#8C4FFF">Application Load Balancer</text>
+  <text x="118" y="497" font-size="11" fill="#555">shortforge-alb  ·  port :80</text>
+  <text x="118" y="514" font-size="11" fill="#555">Health check: GET /  ·  Multi-AZ (subnet-0, subnet-1)</text>
+
+  <!-- Arrow: ALB → ECS -->
+  <line x1="234" y1="540" x2="234" y2="580" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ─── ECS FARGATE ─── -->
+  <rect x="52" y="580" width="364" height="150" rx="10" fill="#FFF3E0" stroke="#FF9900" stroke-width="1.5"/>
+  <use href="#ico-ecs" x="68" y="600" width="40" height="40"/>
+  <text x="118" y="602" font-size="13" font-weight="bold" fill="#FF9900">ECS Fargate Cluster</text>
+  <text x="118" y="619" font-size="11" fill="#555">shortforge-cluster</text>
+  <!-- Task definition box -->
+  <rect x="68" y="630" width="330" height="86" rx="7" fill="white" stroke="#FF9900" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="84" y="650" font-size="11" font-weight="bold" fill="#E68000">Task: shortforge-api</text>
+  <text x="84" y="667" font-size="11" fill="#555">256 CPU  ·  512 MB RAM  ·  port :8080</text>
+  <text x="84" y="684" font-size="11" fill="#555">Image: &lt;ecr-uri&gt;/shortforge-api:latest</text>
+  <text x="84" y="701" font-size="11" fill="#555">IAM: AmazonECSTaskExecutionRolePolicy</text>
+
+  <!-- Arrow: ECS → DynamoDB -->
+  <line x1="234" y1="730" x2="234" y2="780" stroke="#888" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="238" y="748" width="115" height="16" fill="#F8F9FA"/>
+  <text x="246" y="760" font-size="10" fill="#888">GetItem / PutItem</text>
+
+  <!-- ─── S3 BUCKET ─── -->
+  <rect x="512" y="455" width="376" height="105" rx="10" fill="#E8F5E9" stroke="#3F8624" stroke-width="1.5"/>
+  <use href="#ico-s3" x="530" y="475" width="40" height="40"/>
+  <text x="582" y="477" font-size="13" font-weight="bold" fill="#3F8624">S3 Bucket</text>
+  <text x="582" y="495" font-size="11" fill="#555">Admin SPA (React + TypeScript + Vite)</text>
+  <text x="530" y="527" font-size="11" fill="#555">• Static website hosting enabled</text>
+  <text x="530" y="544" font-size="11" fill="#555">• index.html serves SPA routing</text>
+
+  <!-- ─── DYNAMODB ─── -->
+  <rect x="32" y="780" width="404" height="80" rx="10" fill="#E8EAF6" stroke="#4053D6" stroke-width="1.5"/>
+  <use href="#ico-ddb" x="50" y="800" width="40" height="40"/>
+  <text x="100" y="802" font-size="13" font-weight="bold" fill="#4053D6">DynamoDB</text>
+  <text x="100" y="819" font-size="11" fill="#555">ShortLinks Table  ·  Billing: PAY_PER_REQUEST</text>
+  <text x="100" y="836" font-size="11" fill="#555">Hash key: Code (String)  ·  TTL: Ttl (Unix epoch)</text>
+
+  <!-- ─── LEGEND ─── -->
+  <rect x="512" y="600" width="376" height="215" rx="10" fill="white" stroke="#CCCCCC" stroke-width="1"/>
+  <text x="700" y="622" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Service Legend</text>
+  <!-- Purple: Networking -->
+  <rect x="532" y="632" width="16" height="16" rx="3" fill="#8C4FFF"/>
+  <text x="556" y="645" font-size="11" fill="#333">Networking &amp; Content Delivery</text>
+  <text x="556" y="659" font-size="10" fill="#888">Route 53  ·  CloudFront  ·  ALB  ·  VPC</text>
+  <!-- Orange: Compute -->
+  <rect x="532" y="668" width="16" height="16" rx="3" fill="#FF9900"/>
+  <text x="556" y="681" font-size="11" fill="#333">Compute</text>
+  <text x="556" y="695" font-size="10" fill="#888">ECS Fargate</text>
+  <!-- Blue: Database -->
+  <rect x="532" y="704" width="16" height="16" rx="3" fill="#4053D6"/>
+  <text x="556" y="717" font-size="11" fill="#333">Database</text>
+  <text x="556" y="731" font-size="10" fill="#888">DynamoDB</text>
+  <!-- Green: Storage -->
+  <rect x="532" y="740" width="16" height="16" rx="3" fill="#3F8624"/>
+  <text x="556" y="753" font-size="11" fill="#333">Storage</text>
+  <text x="556" y="767" font-size="10" fill="#888">S3</text>
+  <!-- Stack -->
+  <line x1="532" y1="778" x2="876" y2="778" stroke="#EEE" stroke-width="1"/>
+  <text x="700" y="796" text-anchor="middle" font-size="11" font-weight="bold" fill="#555">Stack</text>
+  <text x="700" y="812" text-anchor="middle" font-size="11" fill="#555">.NET 9 Minimal API  ·  React 18 + TypeScript</text>
+  <text x="700" y="828" text-anchor="middle" font-size="11" fill="#555">Terraform ≥ 1.5  ·  Docker</text>
+</svg>
